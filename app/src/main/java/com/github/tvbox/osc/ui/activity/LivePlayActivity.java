@@ -244,7 +244,9 @@ public class LivePlayActivity extends BaseActivity {
     private View iv_playpause;
     private View iv_play;
     private  boolean show = false;
-    private static final int postTimeout = 6000;
+	
+	// 修改菜单延时
+    private static final int postTimeout = 60000;
 
     // 遥控器数字键输入的要切换的频道号码
     private int selectedChannelNumber = 0;
@@ -303,7 +305,9 @@ public class LivePlayActivity extends BaseActivity {
         divEpg = (LinearLayout) findViewById(R.id.divEPG);
         //右上角图片旋转
         objectAnimator = ObjectAnimator.ofFloat(iv_circle_bg,"rotation", 360.0f);
-        objectAnimator.setDuration(postTimeout);
+		
+		// 修改图片延时
+        objectAnimator.setDuration(postTimeout / 8);
         objectAnimator.setRepeatCount(-1);
         objectAnimator.start();
 
@@ -1035,7 +1039,9 @@ public class LivePlayActivity extends BaseActivity {
                 ll_right_top_loading.setVisibility(View.VISIBLE);
                 updateTopStatusVisibility();
                 ll_epg.setVisibility(View.VISIBLE);
-                countDownTimer = new CountDownTimer(postTimeout, 1000) {//底部epg隐藏时间设定
+				
+				// 修改下部延时
+                countDownTimer = new CountDownTimer(postTimeout / 8, 1000) {//底部epg隐藏时间设定
                     public void onTick(long j) {
                     }
                     public void onFinish() {
@@ -2382,7 +2388,17 @@ public class LivePlayActivity extends BaseActivity {
 
             @Override
             public void onItemSelected(TvRecyclerView parent, View itemView, int position) {
-                selectChannelGroup(position, true, -1);
+                // guhill
+                // [修复说明] 频道分组列表选中项切换时的安全保护：
+                // 原写法直接调用 selectChannelGroup(position, true, -1)，若内部触发 notifyItemChanged()
+                // 等列表刷新或焦点/布局变更，在 RecyclerView 回调阶段直接执行容易引发崩溃（真机更易复现，模拟器可能不报错）。
+                // 改用 itemView.post(...) 将其排入 View 的主线程消息队列，等当前回调与布局流程结束后再执行。
+                
+                // guhill1
+                // Use post() to delay the execution of methods like notifyItemChanged()
+                itemView.post(() -> {
+                    selectChannelGroup(position, true, -1);
+                });
             }
 
             @Override
