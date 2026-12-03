@@ -19,12 +19,12 @@ public class HawkConfig {
     public static final String DEBUG_OPEN = "debug_open";
     public static final String PARSE_WEBVIEW = "parse_webview"; // true 系统 false xwalk
     public static final String IJK_CODEC = "ijk_codec";
-    public static final String PLAY_TYPE = "play_type";//1 ijk 2 exo 10 MXPlayer
-    public static final String LIVE_PLAY_TYPE = "live_play_type";//1 ijk 2 exo 10 MXPlayer
-    public static final String PLAY_RENDER = "play_render"; //0 texture 2
-    public static final String PLAY_SCALE = "play_scale"; //0 texture 2
+    public static final String PLAY_TYPE = "play_type"; // 1 ijk 2 exo 10 MXPlayer
+    public static final String LIVE_PLAY_TYPE = "live_play_type"; // 1 ijk 2 exo 10 MXPlayer
+    public static final String PLAY_RENDER = "play_render"; // 0 texture 2
+    public static final String PLAY_SCALE = "play_scale"; // 0 texture 2
     public static final String LIVE_PLAY_SCALE = "live_play_scale";
-    public static final String PLAY_TIME_STEP = "play_time_step"; //0 texture 2
+    public static final String PLAY_TIME_STEP = "play_time_step"; // 0 texture 2
     public static final String DOH_URL = "doh_url";
     public static final int DEFAULT_HOME_REC = 1;
     public static final String HOME_REC = "home_rec"; // 0 豆瓣热播 1 数据源推荐 2 历史
@@ -45,7 +45,7 @@ public class HawkConfig {
     public static final String SUBTITLE_EXO_POSITION = "subtitle_exo_position";
     public static final String SOURCES_FOR_SEARCH = "checked_sources_for_search";
     public static final String HOME_REC_STYLE = "home_rec_style";
-    public static final String NOW_DATE = "now_date"; //当前日期
+    public static final String NOW_DATE = "now_date"; // 当前日期
     public static final String REMOTE_TVBOX = "remote_tvbox_host";
     public static final String IJK_CACHE_PLAY = "ijk_cache_play";
     public static final String PLAYER_IS_LIVE = "player_is_live";
@@ -67,4 +67,9 @@ public class HawkConfig {
     public static final String DANMU_RANDOM_COLOR = "danmu_random_color";
     public static final String DANMU_API = "danmu_api";
     public static boolean hotVodDelete;
+
+    // guhill1 保存上一次分组
+    public static final String LIVE_CHANNEL_GROUP_INDEX = "live_channel_group_index";
+    // guhill1 为每个频道保存上一次源
+    public static final String LIVE_CHANNEL_SOURCE_INDEX_MAP = "live_channel_source_index_map";
 }
