@@ -153,7 +153,7 @@ public class LivePlayActivity extends BaseActivity {
     private static final long RESOLUTION_INFO_RETRY_DELAY = 300L;
     private static final long RESOLUTION_INFO_HIDE_DELAY = 3000L;
     // private static final String DEFAULT_EPG_ADDRESS = "https://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}";
-	private static final String DEFAULT_EPG_ADDRESS = "https://epg.112114.xyz/?ch={name}&date={date}";
+    private static final String DEFAULT_EPG_ADDRESS = "https://epg.112114.xyz/?ch={name}&date={date}";
     private static final Pattern CATCHUP_TOKEN_PATTERN = Pattern.compile("(\\$?\\{[^}]*\\})");
     private static final Pattern CATCHUP_TAG_PATTERN = Pattern.compile("\\{([^}]*)\\}");
     private final Runnable mLoadEpgRun = new Runnable() {
@@ -2921,21 +2921,21 @@ public class LivePlayActivity extends BaseActivity {
                 if (history.isEmpty() || position < 0 || position >= history.size())
                     break;
                 String value = history.get(position);
-				String oldLiveApi = Hawk.get(HawkConfig.LIVE_API_URL, "");
-				
+                String oldLiveApi = Hawk.get(HawkConfig.LIVE_API_URL, "");
+
                 String configChannelName = getPreferredLiveRefreshChannelName();
                 int configSourceIndex = getPreferredLiveRefreshSourceIndex();
                 liveSettingItemAdapter.selectItem(position, true, true);
 
-			    // guhill: 允许点击当前已选中的同一订阅地址时也重新拉取最新频道列表
-				// if (value.equals(oldLiveApi))
-				//     break;
+                // guhill: 允许点击当前已选中的同一订阅地址时也重新拉取最新频道列表
+                // if (value.equals(oldLiveApi))
+                //     break;
 
                 final int requestId = ++liveConfigRequestId;
                 Hawk.put(HawkConfig.LIVE_API_URL, value);
                 HistoryHelper.setLiveApiHistory(value);
                 ApiConfig.get().refreshLiveApiHistoryItems();
-				
+
                 // 传入 false 确保不使用缓存，强制拉取
                 ApiConfig.get().loadLiveConfig(false, new ApiConfig.LoadConfigCallback() {
                     @Override
