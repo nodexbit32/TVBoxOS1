@@ -322,10 +322,41 @@ public class ApiConfig {
         return liveChannelGroupList != null && !liveChannelGroupList.isEmpty();
     }
 
-    public boolean shouldReloadLiveConfig() {
-        String apiUrl = Hawk.get(HawkConfig.LIVE_API_URL, "");
-        if (apiUrl.isEmpty()) apiUrl = Hawk.get(HawkConfig.API_URL, "");
-        return liveChannelGroupList == null || liveChannelGroupList.isEmpty() || !apiUrl.equals(loadedLiveConfigUrl);
+    // guhill
+	private boolean liveConfigReloadTriggered = false;
+
+	public boolean shouldReloadLiveConfig() {
+		// guhill
+		// 保证进入列表时可按需刷新频道内容，不依赖单一 URL 字符串对比
+		if (liveConfigReloadTriggered) {
+			return false;
+		}
+		liveConfigReloadTriggered = true;
+		return true;
+	}
+
+	// guhill
+	// 点设置刷新时重置标志位，允许后续重新触发一次刷新
+	public void resetLiveConfigReloadFlag() {
+		liveConfigReloadTriggered = false;
+	}
+
+	// guhill
+
+    public void resetLiveConfig() {
+        String liveApiUrl = Hawk.get(HawkConfig.LIVE_API_URL, "");
+        if (liveApiUrl.isEmpty()) {
+            liveApiUrl = Hawk.get(HawkConfig.API_URL, "");
+        }
+        if (!liveApiUrl.isEmpty()) {
+            File live_cache = new File(App.getInstance().getFilesDir().getAbsolutePath() + "/" + MD5.encode(liveApiUrl));
+            if (live_cache.exists()) {
+                live_cache.delete();
+            }
+        }
+        liveChannelGroupList.clear();
+        loadedLiveConfigUrl = "";
+        resetLiveConfigReloadFlag();
     }
 
     public static String getLiveGroupIndexKey() {

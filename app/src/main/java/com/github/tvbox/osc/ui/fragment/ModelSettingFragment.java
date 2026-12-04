@@ -339,6 +339,13 @@ public class ModelSettingFragment extends BaseLazyFragment {
                         if (!oldApi.equals(api)) {
                             restartAppAfterConfigChanged();
                         }
+
+                        // guhill: 关键点:点击设置=>配置地址=>直播之后走的是这个流程
+                        // 允许点击当前已选中的同一订阅地址时也重新拉取最新频道列表
+                        //
+                        ApiConfig.get().resetLiveConfig();
+                        Hawk.delete(HawkConfig.LIVE_CHANNEL_GROUP_INDEX);
+                        Hawk.delete(HawkConfig.LIVE_CHANNEL_SOURCE_INDEX_MAP);
                     }
 
                     @Override
