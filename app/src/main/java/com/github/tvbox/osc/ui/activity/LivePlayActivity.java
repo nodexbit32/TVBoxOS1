@@ -148,11 +148,12 @@ public class LivePlayActivity extends BaseActivity {
     private int resolutionInfoRetryCount = 0;
     private boolean resolutionInfoPending = false;
     private boolean exitingLivePlay = false;
-    private static final long EPG_LOAD_DELAY = 600L;
+    private static final long EPG_LOAD_DELAY = 1200L;
     private static final int RESOLUTION_INFO_MAX_RETRY = 10;
     private static final long RESOLUTION_INFO_RETRY_DELAY = 300L;
     private static final long RESOLUTION_INFO_HIDE_DELAY = 3000L;
-    private static final String DEFAULT_EPG_ADDRESS = "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}";
+    // private static final String DEFAULT_EPG_ADDRESS = "https://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}";
+	private static final String DEFAULT_EPG_ADDRESS = "https://epg.112114.xyz/?ch={name}&date={date}";
     private static final Pattern CATCHUP_TOKEN_PATTERN = Pattern.compile("(\\$?\\{[^}]*\\})");
     private static final Pattern CATCHUP_TAG_PATTERN = Pattern.compile("\\{([^}]*)\\}");
     private final Runnable mLoadEpgRun = new Runnable() {
@@ -631,10 +632,10 @@ public class LivePlayActivity extends BaseActivity {
     }
 
     private String getConfiguredEpgAddress() {
-        String userEpgAddress = Hawk.get(HawkConfig.EPG_URL, "");
-        if (userEpgAddress != null && userEpgAddress.trim().length() >= 5) {
-            return userEpgAddress.trim();
-        }
+//        String userEpgAddress = Hawk.get(HawkConfig.EPG_URL, "");
+//        if (userEpgAddress != null && userEpgAddress.trim().length() >= 5) {
+//            return userEpgAddress.trim();
+//        }
         return DEFAULT_EPG_ADDRESS;
     }
 
